@@ -1,0 +1,96 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+*.cover
+*.py,cover
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Node.js / npm
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm
+package-lock.json
+yarn.lock
+
+# Build outputs
+out/
+dist/
+
+# IDE / Editor
+.idea/
+.vscode/launch.json
+.vscode/*.log
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ForgeMind local state
+.forgemind/
+.forgemind.db
+
+# Instruction rollback backups
+*.bak
+.github/instructions/**/*.bak
+
+# Environment variables (local, never commit)
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# macOS
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# VS Code extension package (generated)
+*.vsix
+
+# Temporary files
+*.tmp
+*.temp

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgemind"
+version = "0.1.0"
+description = "Local-first project intelligence and context orchestration for AI coding agents"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Aaron", email = "aaron@forgemind.dev"}
+]
+
+dependencies = [
+    "sentence-transformers>=2.2.0",
+    "numpy>=1.21.0",
+    "PyYAML>=5.4",
+    "tiktoken>=0.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=22.0",
+    "isort>=5.10",
+    "flake8>=4.0",
+]
+
+[project.scripts]
+forgemind = "forgemind_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["forgemind_core*"]
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    'ignore:datetime\.datetime\.utcfromtimestamp\(\) is deprecated.*:DeprecationWarning',
+    'ignore:builtin type SwigPyPacked has no __module__ attribute:DeprecationWarning',
+    'ignore:builtin type SwigPyObject has no __module__ attribute:DeprecationWarning',
+    'ignore:builtin type swigvarlink has no __module__ attribute:DeprecationWarning',
+]

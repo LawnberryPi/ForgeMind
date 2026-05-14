@@ -1,0 +1,98 @@
+{
+  "name": "forgemind-vscode-extension",
+  "displayName": "ForgeMind",
+  "description": "Minimal VS Code extension for ForgeMind memory context workflows.",
+  "version": "0.0.1",
+  "publisher": "forgemind",
+  "private": true,
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "forgemind.refreshMemoryView",
+        "title": "ForgeMind: Refresh Memory View"
+      },
+      {
+        "command": "forgemind.previewContextBundle",
+        "title": "ForgeMind: Preview Context Bundle"
+      },
+      {
+        "command": "forgemind.copyContextBundle",
+        "title": "ForgeMind: Copy Last Context Bundle"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "forgemind",
+          "title": "ForgeMind",
+          "icon": "media/forgemind.svg"
+        }
+      ]
+    },
+    "views": {
+      "forgemind": [
+        {
+          "id": "forgemind.memoryView",
+          "name": "Memories"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "forgemind.refreshMemoryView",
+          "when": "view == forgemind.memoryView",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ForgeMind",
+      "properties": {
+        "forgemind.cliPath": {
+          "type": "string",
+          "default": "forgemind",
+          "description": "Path or executable name for the ForgeMind CLI."
+        },
+        "forgemind.defaultTokenBudget": {
+          "type": "number",
+          "default": 8000,
+          "minimum": 256,
+          "description": "Default token budget used for context bundle preview."
+        },
+        "forgemind.defaultAgent": {
+          "type": "string",
+          "default": "copilot",
+          "description": "Default agent name used when generating context bundles."
+        }
+      }
+    }
+  },
+  "files": [
+    "out/**",
+    "media/**",
+    "package.json",
+    "LICENSE"
+  ],
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && mocha \"out/test/**/*.test.js\"",
+    "package": "@vscode/vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.15.21",
+    "@types/vscode": "^1.95.0",
+    "mocha": "^10.8.2",
+    "typescript": "^5.8.3"
+  }
+}

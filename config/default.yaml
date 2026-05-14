@@ -1,0 +1,62 @@
+# ForgeMind Default Configuration
+
+# Scoring weights for relevance computation
+relevance_scoring:
+  semantic_similarity_weight: 0.45
+  importance_weight: 0.25
+  freshness_weight: 0.15
+  reuse_frequency_weight: 0.15
+
+# Memory freshness decay (in days)
+memory_decay:
+  critical_decisions: 730  # 2 years - slow decay
+  architecture_notes: 365  # 1 year
+  debugging_sessions: 90   # 3 months - fast decay
+  general_notes: 180       # 6 months
+
+# Token budgets by agent type
+token_budgets:
+  copilot:
+    max_context_tokens: 8000
+    critical_ratio: 0.30
+    relevant_ratio: 0.20
+    supplemental_ratio: 0.40
+    reserve_ratio: 0.10
+  
+  claude:
+    max_context_tokens: 10000
+    critical_ratio: 0.25
+    relevant_ratio: 0.25
+    supplemental_ratio: 0.40
+    reserve_ratio: 0.10
+  
+  default:
+    max_context_tokens: 8000
+    critical_ratio: 0.30
+    relevant_ratio: 0.20
+    supplemental_ratio: 0.40
+    reserve_ratio: 0.10
+
+# Embedding model configuration
+embeddings:
+  model_name: "all-MiniLM-L6-v2"
+  cache_dir: ".forgemind/embeddings_cache"
+  device: "cpu"  # or "cuda" for GPU
+
+# Storage configuration
+storage:
+  db_path: ".forgemind/memory.db"
+  json_export_path: ".forgemind/exports"
+  enable_auto_export: true
+  export_interval_hours: 24
+
+# Semantic search parameters
+semantic_search:
+  top_k_default: 10
+  similarity_threshold: 0.5
+
+# Session configuration
+sessions:
+  auto_summarize: true
+  summary_compression_ratio: 0.3
+  keep_session_history_days: 90
